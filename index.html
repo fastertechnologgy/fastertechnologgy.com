@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faster Technology</title>
+<style>
+@import url('https://fonts.googleapis.com/css?family=Manjari&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Manjari',sans-serif}
+body{color:#333;background:#fff;line-height:1.6}
+.hidden{display:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 30px;background:#f8f8f8;position:sticky;top:0;z-index:1000;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+header img{height:50px;cursor:pointer}
+nav ul{display:flex;list-style:none}
+nav li{margin-left:20px}
+nav a{text-decoration:none;color:#333;font-weight:700}
+nav a:hover{color:#0078ff}
+.menu-toggle{display:none;flex-direction:column;cursor:pointer}
+.menu-toggle div{width:25px;height:3px;background:#333;margin:4px 0}
+@media(max-width:768px){
+  nav ul{flex-direction:column;position:absolute;top:70px;right:0;background:#f8f8f8;width:220px;display:none;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+  nav ul.active{display:flex}
+  nav li{margin:15px 0;text-align:center}
+  .menu-toggle{display:flex}
+}
+section{padding:50px 20px;max-width:1100px;margin:auto}
+h1,h2{text-align:center;margin-bottom:16px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;text-align:center}
+.service{background:#f9f9f9;padding:18px;border-radius:8px;transition:transform .3s;text-decoration:none;color:#333}
+.service:hover{transform:translateY(-4px)}
+.service img{width:60px;margin-bottom:10px}
+form{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:auto}
+input,textarea{padding:10px;border:1px solid #ccc;border-radius:6px}
+button{background:#0078ff;color:#fff;border:0;padding:10px;border-radius:6px;cursor:pointer}
+.login-box{max-width:420px;margin:auto;padding:20px;background:#f9f9f9;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.admin-section{max-width:900px;margin:auto}
+.msg{border-bottom:1px solid #eaeaea;padding:10px 0}
+.forgot-link{color:#0078ff;cursor:pointer;text-align:center;display:block;margin-top:10px}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:2000;opacity:0;visibility:hidden;transition:opacity .3s ease}
+.modal.show{opacity:1;visibility:visible}
+.modal-content{background:#fff;padding:20px;border-radius:8px;text-align:center;max-width:400px;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.buttons{text-align:center;margin-top:30px}
+.blob-btn{z-index:1;position:relative;padding:20px 46px;margin-bottom:30px;text-align:center;text-transform:uppercase;color:#0505A9;font-size:16px;font-weight:bold;background-color:transparent;outline:none;border:none;cursor:pointer;border-radius:30px}
+.blob-btn:before{content:"";z-index:1;position:absolute;left:0;top:0;width:100%;height:100%;border:2px solid #0505A9;border-radius:30px}
+.blob-btn:after{content:"";z-index:-2;position:absolute;left:3px;top:3px;width:100%;height:100%;transition:all 0.3s 0.2s;border-radius:30px}
+.blob-btn:hover{color:#fff}
+.blob-btn:hover:after{transition:all 0.3s;left:0;top:0}
+.blob-btn__inner{z-index:-1;overflow:hidden;position:absolute;left:0;top:0;width:100%;height:100%;border-radius:30px;background:#fff}
+.blob-btn__blobs{position:relative;display:block;height:100%;filter:url('#goo')}
+.blob-btn__blob{position:absolute;top:2px;width:25%;height:100%;background:#0505A9;border-radius:100%;transform:translate3d(0,150%,0) scale(1.4);transition:transform 0.45s}
+.blob-btn__blob:nth-child(1){left:0%;transition-delay:0s}
+.blob-btn__blob:nth-child(2){left:30%;transition-delay:0.08s}
+.blob-btn__blob:nth-child(3){left:60%;transition-delay:0.16s}
+.blob-btn__blob:nth-child(4){left:90%;transition-delay:0.24s}
+.blob-btn:hover .blob-btn__blob{transform:translateZ(0) scale(1.4)}
+footer{text-align:center;padding:20px;background:#f8f8f8;font-size:14px;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html"><img src="fasterrr.jpeg" alt="Logo"></a>
+  <div class="menu-toggle" id="menu-toggle"><div></div><div></div><div></div></div>
+  <nav><ul id="menu">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#acerca">Acerca de</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#login">Iniciar Sesión</a></li>
+  </ul></nav>
+</header>
+<section id="inicio">
+  <h1>Faster Technology</h1>
+  <p style="text-align:center;max-width:800px;margin:auto">Nelson Quintana - Técnico electrónico e informático. Reparación de equipos electrónicos, aparatos médicos, computadoras e impresoras.</p>
+</section>
+<section id="acerca">
+  <h2>Acerca de</h2>
+  <p style="text-align:center;max-width:800px;margin:auto">Más de 20 años de experiencia ofreciendo soluciones rápidas y eficaces en electrónica e informática.</p>
+</section>
+<section id="servicios">
+  <h2>Servicios</h2>
+  <div class="services">
+    <a href="computadoras.html" class="service">
+      <img src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png" alt="PC">
+      <h3>Reparación de Computadoras</h3>
+      <p>Diagnóstico, reparación y optimización de PC y notebooks.</p>
+    </a>
+    <a href="impresoras.html" class="service">
+      <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" alt="Impresoras">
+      <h3>Servicio Técnico de Impresoras</h3>
+      <p>Solución de fallas mecánicas y de software.</p>
+    </a>
+    <a href="medicos.html" class="service">
+      <img src="https://cdn-icons-png.flaticon.com/512/3063/3063788.png" alt="Medicina">
+      <h3>Aparatos Médicos</h3>
+      <p>Mantenimiento y revisión de equipos médicos electrónicos.</p>
+    </a>
+  </div>
+</section>
+<section id="contacto">
+  <h2>Contacto</h2>
+  <form id="contact-form">
+    <input id="nombre" type="text" placeholder="Tu nombre" required>
+    <input id="correo" type="email" placeholder="Tu correo" required>
+    <textarea id="mensaje" rows="5" placeholder="Tu mensaje" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <p id="contact-status" style="text-align:center;margin-top:10px;"></p>
+  <div class="buttons">
+    <a href="https://wa.link/4c8gec" target="_blank">
+      <button class="blob-btn">WhatsApp
+        <span class="blob-btn__inner">
+          <span class="blob-btn__blobs">
+            <span class="blob-btn__blob"></span>
+            <span class="blob-btn__blob"></span>
+            <span class="blob-btn__blob"></span>
+            <span class="blob-btn__blob"></span>
+          </span>
+        </span>
+      </button>
+    </a>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" version="1.1"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10"></feGaussianBlur><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 21 -7" result="goo"></feColorMatrix><feBlend in2="goo" in="SourceGraphic" result="mix"></feBlend></filter></defs></svg>
+</section>
+<section id="login">
+  <h2>Iniciar Sesión</h2>
+  <div class="login-box">
+    <input id="user" type="text" placeholder="Usuario">
+    <input id="pass" type="password" placeholder="Contraseña">
+    <button id="loginBtn">Entrar</button>
+    <span class="forgot-link" id="forgotBtn">¿Has olvidado la contraseña?</span>
+    <p id="login-status" style="margin-top:8px;color:#c00"></p>
+  </div>
+</section>
+<section id="admin" class="hidden">
+  <h2>Nos contactaron</h2>
+  <div class="admin-section">
+    <button id="logoutBtn" style="background:#666;color:#fff">Cerrar sesión</button>
+    <div id="messages-list"><p>No hay mensajes aún.</p></div>
+  </div>
+</section>
+<footer>&copy; 2025 Faster Technology</footer>
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Recuperar contraseña</h3>
+    <p>La contraseña de <b>Nelson Guido</b> es: <b>2025</b></p>
+    <button onclick="document.getElementById('modal').classList.remove('show')">Cerrar</button>
+  </div>
+</div>
+<script>
+const toggle=document.getElementById('menu-toggle');const menu=document.getElementById('menu');
+toggle.addEventListener('click',()=>menu.classList.toggle('active'));
+const messages=[];
+const contactForm=document.getElementById('contact-form');const contactStatus=document.getElementById('contact-status');
+contactForm.addEventListener('submit',e=>{e.preventDefault();messages.push({name:nombre.value,email:correo.value,msg:mensaje.value,date:new Date().toLocaleString()});contactStatus.textContent='¡Mensaje enviado!';contactForm.reset();});
+const loginBtn=document.getElementById('loginBtn');const loginStatus=document.getElementById('login-status');
+loginBtn.addEventListener('click',()=>{if(user.value==="Nelson Guido" && pass.value==="2025"){document.getElementById('admin').classList.remove('hidden');loadMessages();}else{loginStatus.textContent="Credenciales inválidas";}});
+document.getElementById('logoutBtn').addEventListener('click',()=>{document.getElementById('admin').classList.add('hidden');});
+function loadMessages(){const cont=document.getElementById('messages-list');if(!messages.length){cont.innerHTML="<p>No hay mensajes aún.</p>";return;}cont.innerHTML=messages.map(m=>`<div class="msg"><strong>${m.name}</strong> &lt;${m.email}&gt;<br>${m.msg}<br><small>${m.date}</small></div>`).join("");}
+document.getElementById('forgotBtn').addEventListener('click',()=>{document.getElementById('modal').classList.add('show');});
+</script>
+</body>
+</html>
